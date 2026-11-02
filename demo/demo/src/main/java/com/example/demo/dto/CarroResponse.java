@@ -5,7 +5,8 @@ public record CarroResponse(
     String nome,
     String marca,
     Double preco,
-    Integer ano
+    Integer ano,
+    String imgUrl
 ) {
 
 }

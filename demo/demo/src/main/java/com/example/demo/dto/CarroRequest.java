@@ -9,6 +9,7 @@ public record CarroRequest(
     @NotBlank String nome,
     @NotBlank String marca, 
     @NotNull @Positive Double preco,
-    @NotNull @Min(1900) Integer ano
+    @NotNull @Min(1900) Integer ano,
+    @NotBlank String imgUrl
 ){   
 }

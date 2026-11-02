@@ -5,6 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import  jakarta.persistence.Column;
 
 @Table (name = "carros")
 @Entity 
@@ -18,16 +19,28 @@ public class CarroEntity {
     private Double preco;
     private Integer ano;
 
+    @Column(name = "img_url", nullable = false , length = 500)
+    private String imgUrl;
+
     public CarroEntity(){
         
     }
 
-    public CarroEntity(Long id, String nome, String marca, Double preco, Integer ano) {
+    public CarroEntity(Long id, String nome, String marca, Double preco, Integer ano, String imgUrl) {
         this.id = id;
         this.nome = nome;
         this.marca = marca;
         this.preco = preco;
         this.ano = ano;
+        this.imgUrl = imgUrl;
+    }
+
+    public String getImgUrl() {
+        return imgUrl;
+    }
+
+    public void setImgUrl(String imgUrl) {
+        this.imgUrl = imgUrl;
     }
 
     public Long getId() {
