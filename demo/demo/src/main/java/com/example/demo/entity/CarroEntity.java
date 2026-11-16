@@ -19,7 +19,8 @@ public class CarroEntity {
     private Double preco;
     private Integer ano;
 
-    @Column(name = "img_url", nullable = false , length = 500)
+    //O length é so de teste, depois eu mudo ;)
+    @Column(name = "img_url", length = 10000000)
     private String imgUrl;
 
     public CarroEntity(){

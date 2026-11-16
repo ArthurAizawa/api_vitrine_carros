@@ -17,6 +17,8 @@ import com.example.demo.dto.CarroRequest;
 import com.example.demo.dto.CarroResponse;
 import com.example.demo.service.CarroService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/carros")
 public class CarroController {
@@ -39,12 +41,12 @@ public class CarroController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public CarroResponse cadastrarCarro(@RequestBody CarroRequest request) {
+    public CarroResponse cadastrarCarro(@Valid  @RequestBody CarroRequest request) {
         return service.cadastrarCarro(request);
     }
 
     @PutMapping("/{id}")
-    public CarroResponse atualizarCarro(@PathVariable Long id, @RequestBody CarroRequest request) {
+    public CarroResponse atualizarCarro(@Valid @PathVariable Long id, @RequestBody CarroRequest request) {
         return service.atualizarCarro(id, request);
     }
 
