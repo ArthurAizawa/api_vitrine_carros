@@ -11,5 +11,5 @@ public record CarroRequest(
     @NotBlank String marca, 
     @NotNull @Positive Double preco,
     @NotNull @Min(1900) Integer ano,
-   @NotBlank @Size(max = 10000000) String imgUrl){   
+    @NotBlank @Size(max = 10000000) String imgUrl){   
 }
