@@ -43,6 +43,10 @@ public class UserEntity {
         this.criadoEm = criadoEm;
     }
 
+    public long getId() {
+        return id;
+    }
+
     public String getNome() {
         return nome;
     }
@@ -78,4 +82,6 @@ public class UserEntity {
     public LocalDateTime getCriadoEm() {
         return criadoEm;
     }
+
+    
 }
