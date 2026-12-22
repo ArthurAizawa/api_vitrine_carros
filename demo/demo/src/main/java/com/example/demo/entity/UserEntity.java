@@ -34,6 +34,10 @@ public class UserEntity {
     @Column (name = "criado_em", nullable = false, updatable = false)
     private LocalDateTime criadoEm = LocalDateTime.now();
 
+    public UserEntity(){
+        
+    }
+
     public UserEntity(long id, String nome, String email, String senhaHash, Role role, LocalDateTime criadoEm) {
         this.id = id;
         this.nome = nome;
