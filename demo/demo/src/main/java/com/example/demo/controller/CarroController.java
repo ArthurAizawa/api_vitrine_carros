@@ -1,8 +1,12 @@
 package com.example.demo.controller;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.dto.CarroRequest;
 import com.example.demo.dto.CarroResponse;
+import com.example.demo.security.UsuarioLogado;
 import com.example.demo.service.CarroService;
 
 import jakarta.validation.Valid;
@@ -30,8 +35,9 @@ public class CarroController {
     }
 
     @GetMapping
-    public List<CarroResponse> listar() {
-        return service.listarCarro();
+    public Page<CarroResponse> listar(
+            @PageableDefault(size = 12, sort = "criadoEm", direction = Sort.Direction.DESC) Pageable pageable) {
+        return service.listarCarro(pageable);
     }
 
     @GetMapping("/{id}")
@@ -41,18 +47,20 @@ public class CarroController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public CarroResponse cadastrarCarro(@Valid  @RequestBody CarroRequest request) {
-        return service.cadastrarCarro(request);
+    public CarroResponse cadastrarCarro(@Valid @RequestBody CarroRequest request,
+            @AuthenticationPrincipal Jwt jwt) {
+        return service.cadastrarCarro(request, UsuarioLogado.de(jwt));
     }
 
     @PutMapping("/{id}")
-    public CarroResponse atualizarCarro(@Valid @PathVariable Long id, @RequestBody CarroRequest request) {
-        return service.atualizarCarro(id, request);
+    public CarroResponse atualizarCarro(@PathVariable Long id, @Valid @RequestBody CarroRequest request,
+            @AuthenticationPrincipal Jwt jwt) {
+        return service.atualizarCarro(id, request, UsuarioLogado.de(jwt));
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deletarCarro(@PathVariable Long id) {
-        service.excluirCarro(id);
+    public void deletarCarro(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
+        service.excluirCarro(id, UsuarioLogado.de(jwt));
     }
 }

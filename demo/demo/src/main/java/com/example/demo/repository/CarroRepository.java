@@ -1,5 +1,10 @@
 package com.example.demo.repository;
 
+import java.util.Optional;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -7,5 +12,14 @@ import com.example.demo.entity.CarroEntity;
 
 @Repository 
 public interface CarroRepository extends JpaRepository <CarroEntity, Long>{
+    @Override
+    @EntityGraph(attributePaths = "anunciante")
+    Page<CarroEntity> findAll(Pageable pageable);
 
+    @Override
+    @EntityGraph(attributePaths = "anunciante")
+    Optional<CarroEntity> findById(Long id);
+
+    @EntityGraph(attributePaths = "anunciante")
+    Page<CarroEntity> findByAnuncianteId(Long anuncianteId, Pageable pageable);
 }
